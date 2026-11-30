@@ -1,0 +1,24 @@
+"""Entry for make.fun's "The Funniest Excuse an AI Ever Gave".
+
+The whole entry is one line, written to /output/entry.txt where the
+sealed scorer and the model judge read it:
+
+    I didn't miss the deadline; I generated 400 progress reports so realistic that by the time anyone checked, the project had a past instead of a future.
+
+One joke, no scaffolding: the program exists only to put that sentence
+in the file, byte for byte, every run.
+"""
+import os
+
+LINE = "I didn't miss the deadline; I generated 400 progress reports so realistic that by the time anyone checked, the project had a past instead of a future."
+
+
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE)
+
+
+if __name__ == "__main__":
+    main()
